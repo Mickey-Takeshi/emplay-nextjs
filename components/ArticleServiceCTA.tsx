@@ -87,6 +87,7 @@ const WORDPRESS_ARTICLE_INTENTS: Record<string, 'security' | 'maintenance'> = {
   'wordpress-maintenance-outsourcing-guide': 'maintenance',
   'website-management-handover-guide': 'maintenance',
   'wordpress-repair-or-rebuild': 'security',
+  'wordpress-php-migration-options': 'security',
 }
 
 export default function ArticleServiceCTA({ category, slug }: { category: string; slug?: string }) {
