@@ -242,7 +242,7 @@ export default function ServiceAdsPage() {
             <div className="lp-media-card">
               <h3 className="lp-media-name">Meta広告</h3>
               <p className="lp-media-desc">
-                Facebook/Instagramへ詳細なターゲティングで配信。ビジュアルで訴求する商材、BtoC向けサービス、ブランディングに効果を発揮します。
+                Facebook/Instagramへ、年齢・地域・興味関心などの条件とMetaのAIによる自動配信を組み合わせて配信。ビジュアルで訴求する商材、BtoC向けサービス、ブランディングに効果を発揮します。
               </p>
               <ul className="lp-media-types">
                 <li>フィード広告</li>
