@@ -26,6 +26,20 @@ function nodeText(node: unknown): string {
   return ''
 }
 
+// 本文の外部リンク（emplay.jp 以外への http/https）には rel="nofollow" を付ける。
+// リンクの title に FOLLOW_MARK を書いたもの（[文言](URL "follow")）だけは rel も title も付けない。
+const FOLLOW_MARK = 'follow'
+
+function isExternalHref(href?: string): boolean {
+  if (!href || !/^https?:\/\//i.test(href)) return false
+  try {
+    const host = new URL(href).hostname
+    return !(host === 'emplay.jp' || host.endsWith('.emplay.jp'))
+  } catch {
+    return false
+  }
+}
+
 // SSG: ビルド時にすべてのブログ記事のパスを生成
 export const dynamicParams = false
 
@@ -217,6 +231,9 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               components={{
                 h2: ({ children }) => <h2 id={headingId(nodeText(children))}>{children}</h2>,
                 h3: ({ children }) => <h3 id={headingId(nodeText(children))}>{children}</h3>,
+                a: ({ href, title, children }) => title === FOLLOW_MARK
+                  ? <a href={href}>{children}</a>
+                  : <a href={href} title={title} rel={isExternalHref(href) ? 'nofollow' : undefined}>{children}</a>,
                 p: ({ children }) => nodeText(children) === '[[CHATGPT_AD_PREVIEW]]'
                   ? <ChatGPTAdPreview showHeading={false} />
                   : <p>{children}</p>,
