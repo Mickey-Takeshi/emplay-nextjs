@@ -54,6 +54,21 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => map[char])
 }
 
+// 問い合わせの入口（そのタブで最初に開いたページのパスと参照元のホスト名）。
+// 形が合わない値は保存しないだけで、問い合わせ自体は止めない。
+const LANDING_PAGE_PATTERN = /^\/(?!\/)[A-Za-z0-9._~%!$&'()*+,;=:@\/-]{0,199}$/
+const REFERRER_HOST_PATTERN = /^[a-z0-9.-]{1,100}$/
+
+function cleanLandingPage(value: unknown): string | undefined {
+  return typeof value === 'string' && LANDING_PAGE_PATTERN.test(value) ? value : undefined
+}
+
+function cleanReferrerHost(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const host = value.toLowerCase()
+  return REFERRER_HOST_PATTERN.test(host) ? host : undefined
+}
+
 // 入力値のバリデーション
 function validateInput(data: unknown): { valid: boolean; error?: string; data?: ContactData } {
   if (!data || typeof data !== 'object') {
@@ -70,6 +85,8 @@ function validateInput(data: unknown): { valid: boolean; error?: string; data?: 
     acquisition_source: acquisitionSource,
     inquiry_topic: inquiryTopic,
     landing_variant: landingVariant,
+    landing_page: landingPage,
+    referrer_host: referrerHost,
   } = data as Record<string, unknown>
 
   // 必須フィールドのチェック
@@ -130,6 +147,8 @@ function validateInput(data: unknown): { valid: boolean; error?: string; data?: 
         : undefined,
       inquiryTopic: validInquiryTopic,
       landingVariant: validLandingVariant,
+      landingPage: cleanLandingPage(landingPage),
+      referrerHost: cleanReferrerHost(referrerHost),
     }
   }
 }
@@ -176,6 +195,8 @@ interface ContactData {
   acquisitionSource?: string
   inquiryTopic?: string
   landingVariant?: string
+  landingPage?: string
+  referrerHost?: string
 }
 
 // ===== 問い合わせ自動判定 =====
@@ -386,6 +407,8 @@ Deno.serve(async (req) => {
           acquisition_source: contactData.acquisitionSource || null,
           inquiry_topic: contactData.inquiryTopic || null,
           landing_variant: contactData.landingVariant || null,
+          landing_page: contactData.landingPage || null,
+          referrer_host: contactData.referrerHost || null,
           classification: classification.level,
           lead_score: classification.score,
           classification_reasons: classification.reasons.join(' / '),

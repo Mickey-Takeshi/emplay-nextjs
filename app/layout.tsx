@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_JP } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollToTop from '@/components/ScrollToTop'
+import EntryTracker from '@/components/EntryTracker'
 import './globals.css'
 
 const inter = Inter({
@@ -153,6 +154,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         <ScrollToTop />
+        <EntryTracker />
         <Header />
         <div id="main-content" tabIndex={-1} style={{ paddingTop: 'var(--header-height)' }}>{children}</div>
         <Footer />

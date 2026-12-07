@@ -335,6 +335,9 @@ export interface ContactFormData {
   acquisition_source?: 'chatgpt-ads' | 'google-ads'
   inquiry_topic?: 'hp-renewal' | 'wordpress-renewal'
   landing_variant?: 'partner' | 'legacy' | 'conversion' | 'security' | 'maintenance'
+  // そのタブで最初に開いたページのパスと参照元のホスト名（lib/entry-attribution.ts）
+  landing_page?: string
+  referrer_host?: string
 }
 
 // お問い合わせを送信（Edge Function経由）
