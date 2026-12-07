@@ -15,6 +15,7 @@ async function check(name, options = {}) {
   const context = await browser.newContext({ serviceWorkers: 'block' })
   const page = await context.newPage()
   let saves = 0
+  const bodies = []
   const pings = []
   try {
     await context.route('**/*', async route => {
@@ -23,6 +24,7 @@ async function check(name, options = {}) {
       if (url.hostname === 'aipdojhchzqdykbucznr.supabase.co' && url.pathname === '/functions/v1/send-contact-email') {
         if (request.method() !== 'POST') return route.abort()
         saves++
+        bodies.push(request.postDataJSON())
         await new Promise(resolve => setTimeout(resolve, 100))
         return route.fulfill({
           status: options.saveError ? 500 : 200,
@@ -41,7 +43,15 @@ async function check(name, options = {}) {
     if (options.denied) {
       await context.addInitScript(() => localStorage.setItem('openai_measurement_consent', 'denied'))
     }
-    await page.goto(base.href, { waitUntil: 'networkidle' })
+    if (options.entry) {
+      // Arrive on an article from a search engine, then move to the form inside the site.
+      await page.goto(new URL('/blog/php-vulnerability-response', base).href, { waitUntil: 'networkidle', referer: 'https://www.google.com/' })
+      await page.locator('a[href="/contact"]:visible').first().click()
+      await page.waitForURL(url => url.pathname === '/contact')
+      await page.waitForLoadState('networkidle')
+    } else {
+      await page.goto(base.href, { waitUntil: 'networkidle' })
+    }
     await page.evaluate(() => {
       window.__cvCalls = []
       const original = window.oaiq
@@ -87,6 +97,11 @@ async function check(name, options = {}) {
     const expectSuccess = options.invalid || options.saveError || options.rejected ? 0 : 1
     const expectLead = expectSuccess && !options.honeypot && !options.pixelError && !options.noPixel ? 1 : 0
     assert.equal(saves, expectSave, `${name}: save count`)
+    for (const body of bodies) {
+      // Only the first page path of the tab and the referrer host are sent with the inquiry.
+      assert.equal(body.landing_page, options.entry ? '/blog/php-vulnerability-response' : '/contact', `${name}: landing page`)
+      assert.equal(body.referrer_host, options.entry ? 'www.google.com' : undefined, `${name}: referrer host`)
+    }
     assert.equal(success, expectSuccess, `${name}: success UI`)
     assert.equal(error, options.saveError || options.rejected ? 1 : 0, `${name}: error UI`)
     assert.equal(calls.length, expectLead, `${name}: measure count`)
@@ -114,6 +129,7 @@ async function check(name, options = {}) {
 
 try {
   await check('success and reload', { reload: true })
+  await check('entry page and referrer', { entry: true })
   await check('double submit', { double: true })
   await check('save failure', { saveError: true })
   await check('application rejection', { rejected: true })

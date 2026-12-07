@@ -6,6 +6,7 @@ import { submitContact, ContactFormData } from '@/lib/supabase'
 import { trackEvent } from '@/lib/analytics'
 import { trackOpenAILead } from '@/lib/openai-pixel'
 import { inquiryEventParams, type InquiryContext } from '@/lib/inquiry-context'
+import { readEntry, recordEntry } from '@/lib/entry-attribution'
 import Breadcrumb from '@/components/Breadcrumb'
 import './Contact.css'
 
@@ -170,12 +171,17 @@ export default function ContactClient({ context }: { context: InquiryContext }) 
         return
       }
 
+      // そのタブで最初に開いたページと参照元（lib/entry-attribution.ts）。取れなければ送らない。
+      recordEntry()
+      const entry = readEntry()
       await submitContact({
         ...formData,
         source: 'hp',
         acquisition_source: context.acquisitionSource,
         inquiry_topic: context.inquiryTopic,
         landing_variant: context.landingVariant,
+        landing_page: entry.landingPage,
+        referrer_host: entry.referrerHost,
       })
       submittedRef.current = true
       dirtyRef.current = false
