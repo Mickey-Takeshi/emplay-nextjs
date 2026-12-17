@@ -66,6 +66,10 @@
   list-style: disc;
 }
 
+.privacy-section ul + p {
+  margin-top: 16px;
+}
+
 .privacy-section a {
   color: var(--color-primary);
   text-decoration: underline;
