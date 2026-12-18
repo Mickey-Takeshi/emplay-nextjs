@@ -385,18 +385,18 @@ export default function ServiceAdsPage() {
         <div className="container">
           <h2 className="lp-section-title">料金体系</h2>
           <p className="lp-section-lead">
-            広告運用代行費は、月額広告費の20%を目安としています。
+            運用代行費は広告費の20%で、広告費とは別にお支払いいただきます。最低月額は10万円です（税抜）。
           </p>
           <div className="pricing-table">
             <div className="pricing-item">
               <h3 className="pricing-name">初期設定費</h3>
-              <p className="pricing-price">5万円〜</p>
-              <p className="pricing-note">アカウント構築、タグ設置など</p>
+              <p className="pricing-price">10万円</p>
+              <p className="pricing-note">税抜・初回のみ。アカウント構築、計測タグ設置など</p>
             </div>
             <div className="pricing-item">
               <h3 className="pricing-name">運用代行費</h3>
               <p className="pricing-price">広告費の20%</p>
-              <p className="pricing-note">最低月額5万円〜</p>
+              <p className="pricing-note">最低月額10万円（税抜）</p>
             </div>
             <div className="pricing-item">
               <h3 className="pricing-name">バナー制作</h3>
