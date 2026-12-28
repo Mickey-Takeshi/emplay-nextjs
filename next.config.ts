@@ -44,7 +44,6 @@ const OLD_BLOG_REDIRECTS = [
   { from: 'security-basics-guide', to: 'sme-security-basics-guide' },
   { from: 'ab-test-guide', to: 'lp-ab-test-guide' },
   { from: 'product-photography-guide', to: 'ec-sales-improvement-guide' },
-  { from: 'seo-basics-guide', to: 'seo-technical-optimization-guide' },
   { from: 'seo-technical-guide', to: 'seo-technical-optimization-guide' },
   { from: 'search-console-guide', to: 'google-search-console-guide' },
   { from: 'blog-management-guide', to: 'owned-media-startup' },
